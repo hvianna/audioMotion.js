@@ -13,7 +13,8 @@ npm install
 
 The web app is bundled with [webpack](https://webpack.js.org/), from source code located in the `src/` directory.
 
-If you make any changes to the source files, you'll need to rebuild the app, by running:
+The bundled files are not stored in the repository, so you need to build the app before running it for the first time,
+and again whenever you make changes to the source files:
 
 ```
 npm run build

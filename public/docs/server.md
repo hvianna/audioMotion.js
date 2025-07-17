@@ -2,12 +2,15 @@
 
 If you'd like to host audioMotion in your own web server:
 
-+ Clone the [project from GitHub](https://github.com/hvianna/audioMotion.js) or download the latest version of the source code from the [Releases page](https://github.com/hvianna/audioMotion.js/releases/).
++ Download the `audioMotion-<version>.zip` file from the [Releases page](https://github.com/hvianna/audioMotion.js/releases/) and extract it;
 + Copy the `public` folder to the document root of your web server - you can rename it to anything you want;
 + Add your music files to the `music` folder (or create an **alias** to map the `/music` URL to another folder - see [configuration examples](#server-configuration-examples) below);
 + Add image and video files to the `backgrounds` folder, to be used as [Background](settings.md#background) options.
 
 You can also run the app locally with Node.js - see the [Building audioMotion](building.md) section.
+
+!> The zip file attached to each release is ready to use. The source code and the GitHub repository do not include the generated app files,
+so if you clone the project or download the source code instead, you need to [build the app](building.md) first.
 
 ?> Directory listing must be enabled for the file explorer to work - the included `.htaccess` file should be enough if you're using an Apache-compatible web server.
 

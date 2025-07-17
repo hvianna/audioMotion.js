@@ -1,0 +1,60 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        run: npm install
+      - name: Build app
+        run: npm run build
+      - name: Assemble distribution
+        run: |
+          mkdir -p dist/audioMotion
+          cp README.md LICENSE dist/audioMotion/
+          cp -r public dist/audioMotion/public
+      - name: Upload distribution
+        uses: actions/upload-artifact@v7
+        with:
+          name: audioMotion
+          path: dist
+          include-hidden-files: true
+          if-no-files-found: error
+
+  release:
+    # Attach the ready-to-use app to the release, for users who do not build it themselves
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download distribution
+        uses: actions/download-artifact@v8
+        with:
+          name: audioMotion
+      - name: Create zip file
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: zip -r "audioMotion-$TAG.zip" audioMotion
+      - name: Attach zip file to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "audioMotion-$TAG.zip" --clobber --repo "$GITHUB_REPOSITORY"
